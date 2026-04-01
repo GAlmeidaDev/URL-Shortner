@@ -79,6 +79,23 @@ Para **mais réplicas**, adiciona `api3` no Compose (copiando o bloco), inclui `
    uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
    ```
 
+## Testes
+
+**Unitários + API (sem Docker):** [fakeredis](https://pypi.org/project/fakeredis/) e armazém em memória no lugar do Cassandra.
+
+```bash
+pip install -r requirements.txt
+pytest
+```
+
+**Integração (API real na porta 8000):** com `docker compose up` a correr:
+
+```bash
+RUN_INTEGRATION=1 pytest tests/test_integration.py -v
+```
+
+Opcional: `INTEGRATION_BASE_URL=http://127.0.0.1:8000`.
+
 ## API rápida
 
 Encurtar:
