@@ -1,0 +1,31 @@
+%% Encurtador URL - componentes (exportar para PNG com mermaid-cli)
+flowchart TB
+  subgraph clients [Clientes]
+    U[Navegador / clientes HTTP]
+  end
+
+  subgraph edge [Borda - producao]
+    LB[Load Balancer]
+  end
+
+  subgraph app [Camada de aplicacao]
+    API[Servico Web - FastAPI / Uvicorn]
+  end
+
+  subgraph redis [Redis]
+    direction TB
+    SEQ[Contador global INCR]
+    CACHE[Cache short_id para long_url + TTL]
+    HITS[Ranking de cliques ZSET]
+  end
+
+  subgraph cassandra [Cassandra]
+    TBL[(Keyspace urlshortener - tabela urls)]
+  end
+
+  U --> LB
+  LB --> API
+  API --> SEQ
+  API --> CACHE
+  API --> HITS
+  API --> TBL

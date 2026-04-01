@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  participant C as Cliente
+  participant A as API
+  participant R as Redis
+  participant K as Cassandra
+
+  Note over C,K: Criar link curto
+  C->>A: POST /urls
+  A->>R: INCR seq
+  A->>A: Hashids.encode
+  A->>K: INSERT urls
+  A->>R: SETEX cache
+  A-->>C: short_url JSON
+
+  Note over C,K: Resolver link curto
+  C->>A: GET short_id
+  A->>R: GET cache
+  alt cache hit
+    A->>R: ZINCRBY hits + EXPIRE cache
+    A-->>C: 302 long_url
+  else cache miss
+    A->>K: SELECT long_url
+    A->>R: ZINCRBY hits + SETEX cache
+    A-->>C: 302 long_url
+  end
