@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encurtador de URL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <header>
+        <h1>Encurtador de URL</h1>
+        <p>Cole um link e receba um endereço curto com redirecionamento.</p>
+      </header>
+
+      <main class="card">
+        <form id="form" novalidate>
+          <label for="url">URL para encurtar</label>
+          <div class="input-row">
+            <input
+              id="url"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://exemplo.com/caminho"
+              required
+            />
+            <button type="submit">Encurtar</button>
+          </div>
+          <p id="msg" class="msg" role="status"></p>
+
+          <div id="result" class="result" aria-live="polite">
+            <div class="result-label">Seu link curto</div>
+            <div class="result-link">
+              <a id="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+              <button type="button" class="btn-copy" id="copy">Copiar</button>
+            </div>
+            <p id="long-meta" class="meta"></p>
+          </div>
+        </form>
+      </main>
+
+      <footer>
+        <a href="/docs">Documentação da API</a>
+        ·
+        <a href="/stats/top">Mais acessados</a>
+        ·
+        <a href="/health">Health</a>
+      </footer>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
